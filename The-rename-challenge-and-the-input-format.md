@@ -1,6 +1,4 @@
-So we're [planning a solution (aka vcdb)](vcdb-1.md) for managing the schema of a database. Simply put we need something that is user focused and doesn't require any additional technology, it should be self contained and easy to use.
-
-So enters the first challenge. How do we get the solution to understand when things **change** rather than things being created and others removed.
+How do we get `vcdb` to understand when things **change** name rather than things being created and others removed.
 
 We need a way to inform the solution, in a stateful manner, that a column or other entity has **changed name**. It might be some other attribute, but this is what I'm going to focus on first.
 
@@ -188,3 +186,5 @@ First off the database would look correctly like:
 But deploying the changes again would result in the columns names reverting back, it would result in perpetual flip-flopping of the columns (so long as the `previousNames` property exists).
 
 For now I think we can rule out this scenario and put checks in place to prevent it from happening. A script would need to be used to invoke the change in a more manual/traditional manner.
+
+It's not a huge leap to take this approach for columns and adopt it for all manner of other object types. It could be used for indexes, tables, views, schemas and so on.
