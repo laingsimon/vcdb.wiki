@@ -1,14 +1,12 @@
-So we've packed the car and are on our trip to create a tool that can manage a database via a stateful means. We're going to come across issues, challenges and hopefully lots of wins as well. 
-
-Let's remember that whatever we do we need to ensure we built something that:
+Let's remember that whatever I do I need to ensure I built something that:
 
 - is robust and proven to work
 - easy to read and use
-- able to integrate well with common source control tools (we don't want to have to implement version control too)
+- able to integrate well with common source control tools (I don't want to have to implement version control too)
 - able to be extended to cater for other scenarios and requirements
 - well documented
 
-We equally can't keep calling it the solution, we've got to come up with a name.
+I equally can't keep calling it 'the solution'; we've got to come up with a name.
 
 I want something that is easily understood, spoken and equally not too long. I imagine that there might be a command line tool here... So I don't want (for me or others) to have to type war and peace to execute the tool.
 
@@ -28,5 +26,3 @@ Hopefully it is clear, but just incase anyone cares, I think this best conveys t
 - **vcDB** - comes up in search to the Veris community database. Similar but I think sufficiently different. That said if someone is offended or has issue with me using this name, please just get in touch.
 
 In short one of the key objectives is to provide a means to version control the schema of a database so vcdb, or 'version control database' pretty succinctly conveys this.
-
-[In my next post](vcdb-2.md) I'll go into describing on of the challenges and how it can be overcome with the consideration of the format of input to the solution (sorry vcdb 😉)
