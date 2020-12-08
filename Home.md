@@ -1,4 +1,4 @@
-Welcome to the vcdb wiki!
+### Welcome to the vcdb wiki!
 
 See the following articles that lay out the background, initial considerations and the challenges during the creation of this project.
 
