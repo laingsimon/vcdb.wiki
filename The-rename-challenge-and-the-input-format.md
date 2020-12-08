@@ -1,12 +1,12 @@
-How do we get `vcdb` to understand when things **change** name rather than things being created and others removed.
+How do I get `vcdb` to understand when things **change** name rather than things being created and others removed.
 
-We need a way to inform the solution, in a stateful manner, that a column or other entity has **changed name**. It might be some other attribute, but this is what I'm going to focus on first.
+I need a way to inform vcdb, in a stateful manner, that a column or other entity has **changed name**. It might be some other attribute, but this is what I'm going to focus on first.
 
-To solve this, let's set out our stall for how the solution can be driven. Basically what do we think a workable input to the solution could be? We need to **put the user first**, so let's make sure we can make the input super **easy to read, understand and draw expectations from**. 
+To solve this, let's set out our stall for how the solution can be driven. Basically what is a workable input to the solution could be? It is in the vision that the ** user is put first**, so let's make sure the input is super **easy to read and understand**. 
 
-If we now focus on the simplest of things then it can help us focus on how to solve the rename challenge. Let's use a SQL table and it's columns to depict the issue and come to a solution. For now, let's keep it simple and  ignore indexes, constraints and other more 'complex' aspects.
+Let's focus on the simplest of things then it can help us focus on how to solve the rename challenge. Let's use a SQL table and it's columns to depict the rename issue and come to a solution. For now, let's keep it simple and  ignore indexes, constraints and other more 'complex' object types.
 
-We could express a SQL table in a stateful manner as such:
+A table could be expressed as such:
 
 ```
 {
@@ -20,7 +20,7 @@ We could express a SQL table in a stateful manner as such:
 
 This looks like it could work. It's stateful - it expresses what the table should look like.
 
-So now, if we want to change the name of the `Name` column to say `FullName`. Simple, we change the input to:
+So now, if the name of the `Name` column needs to change to say `FullName`. Simple, change the input to:
 
 ```
 {
@@ -34,15 +34,15 @@ So now, if we want to change the name of the `Name` column to say `FullName`. Si
 
 Once again, it's clear and easy to see the structure of the table. In addition it is still stateful, there is nothing saying that the column should change name. That in itself is good but is also the crux of the problem.
 
-The solution could derive the following actions to change the database so it matches this schema:
+vcdb could derive the following actions to change the database so it matches this schema:
 1. Rename the column, but it doesn't know definitely that it should do this
 2. Drop the `Name` column and create a new column called `FullName`. It would be drastic, but would result in the database matching the schema
 
 There can't be any chance of data being deleted or 'orphaned' into another column, so we have to come up with a solution.
 
-One option could be to use ids to uniquely identify items. This is the simplest, but requires the solution to record this information in SQL somewhere. Extended attributes would facilitate this, but what if they're not present. The system would become unreliable or would need to block it's operation. Neither of these are appealing options.
+One option could be to use ids to uniquely identify items. This is the simplest, but requires the solution to record this information in SQL somewhere. Extended attributes would facilitate this, but what if they're not present. The system would become unreliable or would need to block it's operation. Neither of these are appealing options, and they go against the vision.
 
-Another option is to describe all of the previous names (that are relevant*) in the name of a column, or other item, as such the input could look like...
+Another option is to describe all of the previous names (that are _relevant_) in the name of a column, or other item, as such the input could look like...
 
 ```
 {
@@ -58,7 +58,7 @@ Another option is to describe all of the previous names (that are relevant*) in 
 }
 ```
 
-The system has data which definitely instructs the solution on what to do. The solution can unambiguously identify that a column at some point has changed name. It was called `Name` and should now be called `FullName`. If it changes again then we can show a transition path for the name....
+The system has data which definitely instructs the solution on what to do. vcdb can unambiguously identify that a column at some point has changed name. It was called `Name` and should now be called `FullName`. If it changes again then we can show a transition path for the name....
 
 ```
 {
@@ -74,16 +74,16 @@ The system has data which definitely instructs the solution on what to do. The s
 }
 ```
 
-This seems like it should work. The system can use the previous names to either transition columns to the desired name, from whatever they're currently called. The following changes could be derived:
+This seems like it should work. vcdb can use the `previousNames` to either transition columns to the desired name, from whatever they're currently called. The following changes could be derived:
 
 1. If the table doesn't exist create it
 2. If the `Name` column exists, rename it to `GivenName`
 3. If the `FullName` column exists, rename it to `GivenName`
 4. If the `GivenName` column exists, do nothing
 
-Of course if every single deployed version of the database has the renamed column, then you could remove all of the `previousNames`. This is what I meant by the relevant changes, there is no need to record it, so it is no longer relevant - it has no benefit to the system only documentation of at all.
+Of course if every single deployed version of the database has the renamed column, then you could remove all of the `previousNames`. This is what I meant by the _relevant changes_, there is no need to record it, so it is no longer relevant - it has no benefit to the system only documentation if at all.
 
-One scenario that hasn't been considered is the idea of swapping column names. Maybe you want to rename `Name` to `FullName` and `FirstName` to `Name`. How could this look in the database schema? Let's use the schema to describe what the database looks like first...
+One scenario that hasn't been considered is the idea of swapping column names. Maybe you want to rename `Name` to `FullName` and `FirstName` to `Name`. How could this look in the input? Let's use the following input to describe what the database looks like first...
 
 ```
 {
@@ -96,7 +96,7 @@ One scenario that hasn't been considered is the idea of swapping column names. M
 }
 ```
 
-Now let's say we want to swap the columns over so it ends up looking like...
+Now let's say the columns need to be swapped over so it ends up looking like...
 
 ```
 {
@@ -109,7 +109,7 @@ Now let's say we want to swap the columns over so it ends up looking like...
 }
 ```
 
-So we could create the schema as such...
+So the input could be created as...
 
 ```
 {
@@ -138,9 +138,9 @@ In short the change should effect the following transitions:
 1. Rename `Name` to `FullName`
 2. Rename `FirstName` to `Name`
 
-Let's take it to the next extreme, what if we need to pair-wise swap columns. I.e. Name1 > Name2 and at the same time Name2 > Name1...
+Let's take it to the next extreme, what if there is a need to pair-wise swap columns. I.e. Name1 > Name2 and at the same time Name2 > Name1...
 
-We could start off with this database schema:
+The database could start off like this:
 ```
 {
   name: "Customers",
@@ -151,8 +151,7 @@ We could start off with this database schema:
 }
 ```
 
-The name change is more of an instruction not a stateful statement. There would need to be something other than the names that could identify the previous and new columns. Without the name it would need to rely on something else. Pretty much the only remaining thing is the data type.
-
+This input represents the change required...
 ```
 {
   name: "Customers",
@@ -170,7 +169,7 @@ The name change is more of an instruction not a stateful statement. There would 
   ]
 }
 ```
-In theory this could work, but is a little risky, what would happen when the schema is applied to the database again? 
+In theory this could work, but is a little risky, what would happen if the input is applied to the database again? 
 
 First off the database would look correctly like:
 ```
