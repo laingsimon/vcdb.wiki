@@ -89,4 +89,4 @@ No tool currently exists to satisfy the above requirements. I've developed state
 
 Let's not forget the need to change data on an ad-hoc basis. We could argue that this is the responsibility of the migration tool, equally not also. There is not necessarily any structural change to the database required before or after. So it falls under the purview of a data maintenance activity. It's a loose and arguably incomplete statement. Either way it could be covered without too much concern, by way of a hybrid of the state and script based approaches.
 
-I'd like to focus more on the ability to deliver database changes in a stateful manner and will be delving deeper [in the following posts](vcdb-1.md). I'll talk through the challenges as I uncover them, and the successes as they reveal themselves.
+I'd like to focus more on the ability to deliver database changes in a stateful manner this wiki contains the details the solution as it unfolds.
