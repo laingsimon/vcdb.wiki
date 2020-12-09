@@ -15,8 +15,20 @@ Moving on to creating a database from scratch in docker is no different to the D
 
 The only additional thing to add here, is that it would help if vcdb has **cross platform support**. This way it can run in Windows or Unix containers.
 
-The next one is the same as in docker. The only difference is it needs to be user friendly. Sufficient information needs to be emitted to **inform the user on what is going on** and what might need to be corrected in any event of an issue.
+The next one is largely the same as in docker. The only difference is it needs to be user friendly. Sufficient information needs to be emitted to **inform the user on what is going on** and what might need to be corrected in any event of an issue.
+
+I suspect the majority case will be for the vcdb schema from a file. However there may be the desire to **pipe the vcdb schema in** to the command rather than it having to come from a file.
 
 Finally the use case of creating a vcdb schema from an input database. This is a manual/elective action, so automation isn't important. But we do need to be aware that users may want to use the output in different ways.
 
 We can presume that most users will want the output to be **written to a file**, but there maybe users who want to **pipe the output to another command**. This could even be `osql` to create a mirror of a database somewhere else.
+
+So in summary vcdb needs to:
+- be platform independent
+- provide sufficient/rich details to the user
+- allow for input to be read from a file or the STDIN stream
+- allow for output (the SQL script) to be written to a file or the STDOUT stream
+
+What options are available for cross platform support. The options are java and dotnet core.
+
+I'm going to develop vcdb in dotnet core. Dotnet core is supported across many platforms and supports all of the requirements above. Also simoly I'm more familiar with dotnet core and c# than I am with java. No disrespect to java, [I know it can be done, I've done this in other projects](https://finos.github.io/datahelix)
