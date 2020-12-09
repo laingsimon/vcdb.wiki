@@ -31,4 +31,4 @@ So in summary vcdb needs to:
 
 What options are available for cross platform support. The options are java and dotnet core.
 
-I'm going to develop vcdb in dotnet core. Dotnet core is supported across many platforms and supports all of the requirements above. Also simoly I'm more familiar with dotnet core and c# than I am with java. No disrespect to java, I know it can be done, [I've done this in other projects](https://finos.github.io/datahelix)
+I'm going to develop vcdb in dotnet core. Dotnet core is supported across many platforms and supports all of the requirements above. Also simoly I'm more familiar with dotnet core and c# than I am with java. No disrespect to java, I know it can be done, [I've done this before in other projects](https://finos.github.io/datahelix)
