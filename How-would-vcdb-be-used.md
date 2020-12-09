@@ -38,3 +38,14 @@ Another note is about the input and output formats.
 The 'script' output format is simpler, it will be SQL text and will be encoded in UTF-8 format for maximum compatibility.
 
 The input format, or the output when it is in analysis mode, makes sense to be in JSON format. It is easily parsed in every language and even in powershell. I don't want to have to specify the vcdb schema in a custom format with the additional serialisation and deserialisation (implementation) overhead. The only other option is XML. This would work, but doesn't give anything we need that JSON doesn't. As with the input, and to allow commands to be piped together it will be expected that the input is encoded in UTF-8.
+
+There are a few other things to consider...
+1. Will the tool emit logs, if so where will they go
+2. How will the tool be informed about which database to use, where to write the output and so on
+
+If the output is going to STDOUT then the tool cannot emit any informational messages or logs here. There are then 2 options.
+
+1.1. log to a file... Maybe this can be an option, but otherwise it's a bit meh, it's a file. Something else needs to clean it up or know what it is called and so on.
+1.2. emit all the messages to STDERR. This has some interesting and useful traits. The user can chose to redirect this to a file if they so wish. If not it can appear whilst the STDOUT stream is redirect to another file/process.
+
+In addition it may be relevant to show some output to the user that isn't appropriate for recording in a log file. Right now I don't know if this is required, but there may be times where I want to inform the user of progress. Maybe a progress bar or some other feedback. This isn't log file material. On Windows, at least, there is a third stream CONOUT that can be used to show output for the user that itself cannot be redirected. It is for the console only and would be where this content should be sent. I don't know if an equivalent stream exists in Unix, if it does we should do the same otherwise it could be skipped on this platform.
