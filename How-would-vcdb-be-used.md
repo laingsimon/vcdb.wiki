@@ -32,3 +32,9 @@ So in summary vcdb needs to:
 What options are available for cross platform support. The options are java and dotnet core.
 
 I'm going to develop vcdb in dotnet core. Dotnet core is supported across many platforms and supports all of the requirements above. Also simoly I'm more familiar with dotnet core and c# than I am with java. No disrespect to java, I know it can be done, [I've done this before in other projects](https://finos.github.io/datahelix)
+
+Another note is about the input and output formats.
+
+The 'script' output format is simpler, it will be SQL text and will be encoded in UTF-8 format for maximum compatibility.
+
+The input format, or the output when it is in analysis mode, makes sense to be in JSON format. It is easily parsed in every language and even in powershell. I don't want to have to specify the vcdb schema in a custom format with the additional serialisation and deserialisation (implementation) overhead. The only other option is XML. This would work, but doesn't give anything we need that JSON doesn't. As with the input, and to allow commands to be piped together it will be expected that the input is encoded in UTF-8.
