@@ -13,7 +13,7 @@ Of course if you want to put all your faith in vcdb, maybe in your test/Dev envi
 
 Moving on to creating a database from scratch in docker is no different to the Dev/test deployment case above. It would be automated to create the script, which would normally result in 'create everything' then the script can be executed.
 
-The only additional thing to add here, is that it would help if vcdb **has cross platform support**. This way it can run in Windows or Unix containers.
+The only additional thing to add here, is that it would help if vcdb has **cross platform support**. This way it can run in Windows or Unix containers.
 
 The next one is the same as in docker. The only difference is it needs to be user friendly. Sufficient information needs to be emitted to **inform the user on what is going on** and what might need to be corrected in any event of an issue.
 
