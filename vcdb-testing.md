@@ -1,6 +1,6 @@
-One of the goals of vcdb is to ensure it is robust and proven to do what it says it will. After all noone is going to let it loose on their database without something that gives them confidence. Confidence can come from time and reputation, but is ultimately built from a product that works.
+The vcdb vision is for a **robust and reliable product**. The only way to give people confidence is to **prove it**. After all noone is going to let it loose on their database without something that gives them confidence. Confidence can come from time and reputation, but is ultimately built from a product that works.
 
-To that end I want to put testing at the forefront of the product. I want to ensure that everything that needs to be tested can be automated. Every test should be easily readable to allow anyone to see what is tested. As new scenarios, features and requirements come along I want to ensure that it is equally easy to update them.
+To that end I want to put **testing at the forefront** of the product. I want to ensure that everything that needs to be tested can be automated. Every test should be easily readable to allow anyone to see what is tested. As new scenarios, features and requirements come along I want to ensure that it is equally easy to update them.
 
 So how am I going to test the product? What steps am I going to take?
 
