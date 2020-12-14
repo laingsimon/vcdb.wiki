@@ -4,11 +4,11 @@ To that end I want to put **testing at the forefront** of the product. I want to
 
 So how am I going to test the product? What steps am I going to take?
 
-First off, vcdb needs a database to work. This is either to read the current schema or to execute the produced script against. Don't forget there needs to prove that what is produced is valid SQL.
+First off, vcdb needs a database to work. This is either to read the current database schema or to produce to upgrade it to an expected state. Don't forget, the script needs to run to prove that it is valid SQL too.
 
 There are a number of ways of creating a local database. Mark it up as a dependency for development. Use something like LocalDb. But, I think, the easiest to get everyone up and running is to use SQL in a docker container.
 
-Great now there is the backbone of what we need, a SQL server on tap.
+Great now there is the backbone of what we need - a SQL server on tap.
 
 Next thing to is to think about how to use it. Simply put, there will be a number of concrete scenarios that will need to be tested, from the simple to the complex. There will need to be some way of running vcdb for the scenario and also proving that the end-state meets the expectations.
 
