@@ -4,6 +4,52 @@ To that end I want to put testing at the forefront of the product. I want to ens
 
 So how am I going to test the product? What steps am I going to take?
 
-First off, vcdb needs a database to work. This is either to read the current schema or to execute the produced script against. Don't forget we need to prove that what is produced is valid SQL.
+First off, vcdb needs a database to work. This is either to read the current schema or to execute the produced script against. Don't forget there needs to prove that what is produced is valid SQL.
 
 There are a number of ways of creating a local database. Mark it up as a dependency for development. Use something like LocalDb. But, I think, the easiest to get everyone up and running is to use SQL in a docker container.
+
+Great now there is the backbone of what we need, a SQL server on tap.
+
+Next thing to is to think about how to use it. Simply put, there will be a number of concrete scenarios that will need to be tested, from the simple to the complex. There will need to be some way of running vcdb for the scenario and also proving that the end-state meets the expectations.
+
+So there needs to be an input and the expected 'output'.
+
+Input should be easy, it's either going to be a database that is defined to a known state or the json input to vcdb.
+
+For the output it is going to be either a SQL file or a JSON file.
+
+So what is being discussed is some way of executing vcdb given some input, and verifying the output matches the expectations. For one scenario, and the next, and so on. Simple.
+
+This seems to fit well with a collection of files and or folders. The input can be modelled as a file. This would either be a JSON file or create-database script. Yep that could work.
+The output could be modelled as a file that represents the expected JSON or SQL file. At the same time the SQL file (if that is what has been produced) can be executed on a blank database to prove it is valid. Sorted that seems to round it out.
+
+So to be completely clear, this is what I'm suggesting. A folder structure such as:
+
+- TeatScenarios
+  - Scenario1 _test vcdb creates the correct JSON from a given database_
+    - Database.sql
+    - ExpectedOutput.json
+    - README.md
+    - scenario.json
+  - Scenario2 _test vcdb creates the correct SQL output from a given database and JSON input_
+    - Input.json
+    - Database.sql
+    - ExpectedOutput.sql
+    - README.md
+    - scenario.json
+
+
+So what is going on here, what are all the files...
+
+# Database.sql
+A SQL script that creates a database to a known state. The script should drop the database if it already exists so it is always at a known state.
+
+# ExpectedOutput.json / ExpectedOutput.sql
+The expected output from the execution of vcdb. A comparison of the actual output will be run against this file.
+
+Whether whitespace, casing and so on is important needs to be considered.
+
+# README.md
+Hopefully straight forward, an optional file that introduces the scenario. Maybe there is something important the needs to be explained about the scenario. 
+
+# Scenario.json
