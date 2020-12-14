@@ -25,7 +25,7 @@ The output could be modelled as a file that represents the expected JSON or SQL 
 
 So to be completely clear, this is what I'm suggesting. A folder structure such as:
 
-- TeatScenarios
+- TestScenarios
   - Scenario1 _test vcdb creates the correct JSON from a given database_
     - Database.sql
     - ExpectedOutput.json
@@ -41,18 +41,18 @@ So to be completely clear, this is what I'm suggesting. A folder structure such 
 
 So what is going on here, what are all the files...
 
-# Database.sql
+### Database.sql
 A SQL script that creates a database to a known state. The script should drop the database if it already exists so it is always at a known state.
 
-# ExpectedOutput.json / ExpectedOutput.sql
+### ExpectedOutput.json / ExpectedOutput.sql
 The expected output from the execution of vcdb. A comparison of the actual output will be run against this file.
 
 Whether whitespace, casing and so on is important needs to be considered.
 
-# README.md
-Hopefully straight forward, an optional file that introduces the scenario. Maybe there is something important the needs to be explained about the scenario. 
+### README.md
+Hopefully this file is obvious, an optional file that describes the scenario. Hopefully the name of the folder will be clear enough. However there may be scenarios that require further explanation. This file can be used to describe the scenario and any specific supporting information.
 
-# Scenario.json
+### Scenario.json
 In an ideal world convention would be sufficient. Everything would work in the same way for every scenario. But there will be cases where the behaviour of vcdb needs to be controlled. Maybe it is whether vcdb needs to emit to a file or the output stream. Maybe there are other settings such as white space, encoding, comments or other things that come along that need to be verified.
 
 This file can provide the commandline and other hints or details on how to execute the scenario. As the scenarios develop and requirements emerge this file can be extended.
