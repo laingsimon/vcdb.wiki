@@ -53,3 +53,4 @@ Whether whitespace, casing and so on is important needs to be considered.
 Hopefully straight forward, an optional file that introduces the scenario. Maybe there is something important the needs to be explained about the scenario. 
 
 # Scenario.json
+In an ideal world convention would be sufficient. Everything would work in the same way for every scenario. But there will be cases where the behaviour of vcdb needs to be controlled. Maybe it is whether vcdb needs to emit to a file or the output stream. Maybe there are other settings such as white space, encoding, comments or other things that come along that need to be verified.
