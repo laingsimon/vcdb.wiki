@@ -55,4 +55,4 @@ Hopefully straight forward, an optional file that introduces the scenario. Maybe
 # Scenario.json
 In an ideal world convention would be sufficient. Everything would work in the same way for every scenario. But there will be cases where the behaviour of vcdb needs to be controlled. Maybe it is whether vcdb needs to emit to a file or the output stream. Maybe there are other settings such as white space, encoding, comments or other things that come along that need to be verified.
 
-This file can provide the commandline and other hints or details on how to execute the scenario.
+This file can provide the commandline and other hints or details on how to execute the scenario. As the scenarios develop and requirements emerge this file can be extended.
