@@ -1,10 +1,10 @@
-The vision is for a **robust and reliable product**. The only way to give people confidence is to **prove it**. After all noone is going to let it loose on their database without something that gives them confidence. Confidence can come from time and reputation, but is ultimately built from a product that works.
+The vision is for a **robust and reliable product**. The only way to give people confidence that it is to **prove it**. After all noone is going to let it loose on their database without something that gives them that assurance. Confidence can come from time and reputation, but it is ultimately built from a product that works.
 
-To that end I want to put **testing at the forefront** of the product. I want to ensure that everything that needs to be tested can be automated. Every test should be easily readable to allow anyone to see what is tested. As new scenarios, features and requirements come along I want to ensure that it is equally easy to update them.
+To that end I want to put **testing at the forefront** of the product. I want to ensure that everything that needs to be tested can be, in an automated way. I want Every build to be rock solid, without any manual intervention. Every test should be easily readable to allow anyone to see what is covered. As new scenarios, features and requirements come along I want to ensure that it is equally easy to update and extend them.
 
 So how am I going to test the product? What steps am I going to take?
 
-First off, vcdb needs a database to work. This is either to read the current database schema or to produce to upgrade it to an expected state. Don't forget, the script needs to run to prove that it is valid SQL too.
+First off, vcdb needs a database server to work. This is either to read the current database schema or to produce a script to upgrade it. Let's not forget the script needs to run to prove that it is valid SQL too.
 
 There are a number of ways of creating a local database. Mark it up as a dependency for development. Use something like LocalDb. But, I think, the easiest to get everyone up and running is to use SQL in a docker container.
 
