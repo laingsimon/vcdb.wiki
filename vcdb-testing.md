@@ -8,7 +8,7 @@ First off, vcdb needs a database server to work. This is either to read the curr
 
 There are a number of ways of creating a local database. Mark it up as a dependency for development. Use something like LocalDb. But, I think, the easiest to get everyone up and running is to use SQL in a docker container.
 
-Great now there is the backbone of what we need - a SQL server on tap.
+Great now there is the backbone of what the tests will need - a SQL server on tap.
 
 Next thing to is to think about how to use it. Simply put, there will be a number of concrete scenarios that will need to be tested, from the simple to the complex. There will need to be some way of running vcdb for the scenario and also proving that the end-state meets the expectations.
 
