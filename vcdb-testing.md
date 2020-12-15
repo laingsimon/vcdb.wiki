@@ -18,7 +18,7 @@ Input should be easy, it's either going to be a database that is defined to a kn
 
 For the output it is going to be either a SQL file or a JSON file.
 
-So what is being discussed is some way of executing vcdb given some input then verifying its output matches some expectations. For one scenario, and the next, and so on. Simple.
+So what is being discussed is some way of executing vcdb given some input then verifying its output matches some expectations. For one scenario, and the next, and so on. Sounds a bit like a parameterised test. Simple.
 
 This seems to fit well with a collection of files and or folders. The input can be modelled as a file. This would either be a JSON file or create-database script. Yep that could work.
 The output could be modelled as a file that represents the expected JSON or SQL file. At the same time the SQL file (if that is what has been produced) can be executed on a blank database to prove it is valid. Sorted that seems to round it out.
