@@ -7,7 +7,7 @@ So in short I want vcdb to be case insensitive wherever it can. I'll explore thi
 ## The command line (cli)
 Vcdb will need to accept many options on the command line. All of these option names should be case insensitive. It should be as valid to use `--connectionString xxx` as `--CONNECTIONSTRING xxx`. This seems simple, I expect it is a setting for most libraries that support parsing of the command line arguments.
 
-A short side note, along the lines of usability, the library should support the user if they have mistyped the inputs, rather than ignoring it or responding with a fixed error message.
+A short side note: along the lines of usability the library should inform the user if they have mistyped the inputs, rather than ignoring it or responding with a fixed error message.
 
 The command line can take in two types of information to each argument. This is either data (which has to be considered case sensitive, such as database names and connection strings). It can also accept vcdb arguments, which control the operation of vcdb. These should be case insensitive.
 
