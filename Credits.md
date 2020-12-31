@@ -13,4 +13,4 @@ Many thanks also to:
 - NUnit
 - AppVeyor
 - Docker
-And let's not forget GitHub!
+- and let's not forget GitHub!
