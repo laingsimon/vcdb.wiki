@@ -2,7 +2,7 @@ vcdb is a tool that has only been made possible by the use of a number of third 
 
 - [CommandLineParser](https://github.com/commandlineparser/commandline)
 - [Dapper](https://github.com/stackexchange/dapper)
-- [Diffplex](https://github.com/mmanela/diffplex/)
+- [DiffPlex](https://github.com/mmanela/diffplex/)
 - [JsonEqualityComparer](https://github.com/laingsimon/json-equality-comparer)
 - [Newtonsoft.Json](https://www.newtonsoft.com/json)
 
@@ -12,4 +12,5 @@ Many thanks also to:
 - The dotnet core team
 - NUnit
 - AppVeyor
+- Docker
 And let's not forget GitHub!
