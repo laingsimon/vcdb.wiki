@@ -28,6 +28,8 @@ I'll need to explore the option of using comments within the JSON as this techni
 
 One of the reasons I want to ensure this flexibility in the JSON file relates back to the vision statement. I want vcdb JSON files (amongst others) to be easily stored and managed with version control. I don't know (or care) what vcs is used but I do want to make merging and the conflicts that might occur as easy to solve as possible. This may require different JSON formats for different people.
 
+However one thing that is always tricky is text encoding. I'm going to ensure that any output from vcdb is UTF-8 encoded. For the input this might differ on different systems. vcdb should detect the encoding (using the built in dotnet decoders) where possible, but the default will always considered to be UTF-8.
+
 ## Output SQL
 When it comes to the SQL script output production, vcdb should do so with upper case keywords. Personally I prefer lower case keywords, like `create table`. This is less common than the upper case representations, such as `CREATE TABLE`. To make it easier for users to read, etc. vcdb will use this method without any ability to modify it.
 
