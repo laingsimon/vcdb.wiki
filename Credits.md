@@ -1,5 +1,6 @@
 vcdb is a tool that has only been made possible by the use of a number of third party open source products. They're listed below in alphabetical order.
 
+- [CommandLineParser](https://github.com/commandlineparser/commandline)
 - [Dapper](https://github.com/stackexchange/dapper)
 - [Diffplex](https://github.com/mmanela/diffplex/)
 - [JsonEqualityComparer](https://github.com/laingsimon/json-equality-comparer)
