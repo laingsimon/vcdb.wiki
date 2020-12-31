@@ -1,0 +1,13 @@
+vcdb is a tool that has only been made possible by the use of a number of third party open source products. They're listed below in alphabetical order.
+
+- [Dapper](https://github.com/stackexchange/dapper)
+- [Diffplex](https://github.com/mmanela/diffplex/)
+- [JsonEqualityComparer](https://github.com/laingsimon/json-equality-comparer)
+
+Of course this is not an exclusive list, please see the project files for a full and up to date list.
+
+Many thanks also to:
+- The dotnet core team
+- NUnit
+- AppVeyor
+And let's not forget GitHub!
