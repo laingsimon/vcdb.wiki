@@ -58,4 +58,15 @@ In an ideal world convention would be sufficient. Everything would work in the s
 This file can provide the commandline and other hints or details on how to execute the scenario. As the scenarios develop and requirements emerge this file can be extended.
 
 ### Input.json
-In the scenarios where a SQL script should be produced, vcdb will need to know the target schema to achieve. It will compare this to the database, created by Database.sql and produce a SQL script. Input.json provides the target schema for the database.
+In the scenarios where a SQL script should be produced, vcdb will need to know what the user wants the database to look like. This will be provided by the JSON input via Input.json. vcdb will compare this to the database, created by Database.sql, and produce a SQL script to make the necessary changes.
+
+## Conventions
+For the testing framework I want things to be simple and easy to integrate new scenarios into. One of the easiest ways to achieve this is to use a convention based approach. The files above form part of that convention, but the following will also be adopted:
+
+### A database per scenario
+A new database will be (dropped if it exists, then) created to house the scenario. This means that each scenario can be self contained and rerunnable.
+The convention will be a database with the same name as the folder in which the files are contained.
+
+E.g.
+TestScenarios\Scenario1\Database.sql (etc)
+Will cause the framework to create a database called Scenario1 before running the script and executing the scenario.
