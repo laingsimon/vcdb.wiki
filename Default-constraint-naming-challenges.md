@@ -25,7 +25,7 @@ So the hexadecimal suffix needs to be understood. Scouring the internet doesn't 
 Therefore the format for an unnamed default constraint is:
 
 ```
-DF__<table name>__<column name>__<hex representation of default object id>
+DF__<table name>__<column name>__<constraint id in hexadecimal>
 ```
 
 Knowing this format means that vcdb can now reliably identify whether a default constraint has been given a name by the user or by the server itself. As vcdb needs to ensure that a database is managed in a stateful manner, this is important.
