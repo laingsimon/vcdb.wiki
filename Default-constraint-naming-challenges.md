@@ -1,6 +1,6 @@
-Column default (constraints)... a simple thing, but turns out you **don't** have to give them a name... But they exist as an object in the database, so comparing an un-named item in the JSON with a (auto named) object in the database would throw up some differences. One has a name and one doesn't. This challenge is only present when a constraint has been created without a user provided name.
+Column default (constraints)... a simple thing, but turns out you **don't** have to give them a name... But they exist as an object in the database, so comparing an un-named item in the JSON with a (auto named) object in the database would throw up some differences. One has a name and one doesn't. This is only a challenge when a constraint has been created without a user provided name.
 
-So what can be done to reconcile the differences? Only when we know definitively how automatically named constraints are named can it work out what should happen as part of an upgrade. A constraint should be given the same name if it was added during the creation of a table/column or at a other time. The only way to do this is to be able to replicate what SQL server would name the constraint.
+So what can be done to reconcile the differences? Only when we know definitively how automatically default constraints are automatically named can it work out what should happen as part of an upgrade. A constraint should be given the same name if it was added during the creation of a table/column or at a other time. The only way to do this is to be able to replicate how SQL server would name the constraint.
 
 Equally, as vcdb should be managed in a stateful manner, constraints should be renamed to their unnamed format should the name be removed from the JSON.
 
@@ -11,16 +11,16 @@ DF__Person__Deleted__35BCFE0A
 ```
 
 This is the default naming for SQL server 2017. It forms the following parts:
-- DF prefix, indicating the object is a default constraint
-- table name, in this case Person
-- column name. In this case Deleted
-- a hexadecimal value, currently a mystery, in this case, 35BCFE0A
+- _DF_ prefix, indicating the object is a default constraint
+- table name, in this case _Person_
+- column name. In this case _Deleted_
+- a hexadecimal value, currently a mystery, in this case, _35BCFE0A_
 
 So it could be said, that if the name of the default constraint matches this format it is _likely_ to be a system generated name. But vcdb should be more robust than using a *format* to check the _likelihood_ of a automatically named constraint. It needs to be rock-solid. 
 
-A format (regex) check could yield false positives, such as `DF__Release456__DefaultPeopleToActive__JIRA1234`. vcdb needs to be able to definitively tell whether this name was created automatically because a user hadn't provided a name, or not.
+A format (regex) check could yield false positives, such as `DF__Release456__DefaultPeopleToActive__JIRA1234`. vcdb needs to be able to definitively tell whether this name was created automatically because a user hadn't provided a name, or not. Now, I know we can refine the regex so it only accepts hexadecimal characters in the suffix. If the Jira project was something like CAB then it would 'pass' when it shouldn't.
 
-So the hexadecimal suffix needs to be understood. Scouring the internet doesn't provide much detail about what it represents, or how is produced. It just so happens that 'converting' the hexadecimal value to a number yields the same value as the id of the constraint. I've been able to prove this consistently across a number of databases. 
+So the hexadecimal suffix needs to be understood. Scouring the internet doesn't provide much detail about what it represents, or how is produced. It just so happens that _converting_ the hexadecimal value to a number yields the same value as the id of the constraint. I've been able to confirm this consistently across a number of databases. 
 
 Therefore the format for an unnamed default constraint is:
 
