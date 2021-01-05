@@ -18,7 +18,7 @@ This is the default naming for SQL server 2017. It forms the following parts:
 
 So it could be said, that if the name of the default constraint matches this format it is _likely_ to be a system generated name. But vcdb should be more robust than using a *format* to check the _likelihood_ of a automatically named constraint. It needs to be rock-solid. 
 
-A format (regex) check could yield false positives, such as `DF__Release456__DefaultPeopleToActive__JIRA1234`. vcdb needs to be able to definitively tell whether this name was created automatically because a user hadn't provided a name, or not. Now, I know we can refine the regex so it only accepts hexadecimal characters in the suffix. If the Jira project was something like CAB then it would 'pass' when it shouldn't.
+A format (regex) check could yield false positives, such as `DF__Release456__DefaultPeopleToActive__CAB1234`. vcdb needs to be able to definitively tell whether this name was created automatically because a user hadn't provided a name, or not.
 
 So the hexadecimal suffix needs to be understood. Scouring the internet doesn't provide much detail about what it represents, or how is produced. It just so happens that _converting_ the hexadecimal value to a number yields the same value as the id of the constraint. I've been able to confirm this consistently across a number of databases. 
 
