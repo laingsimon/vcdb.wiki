@@ -5,6 +5,7 @@ There are LOTS of aspects to cover with this project. I'll list them all here, t
 - files/partitions
 - triggers
 - users/logins
+- schemas
 
 ### Tables
 - Name, description
