@@ -20,7 +20,7 @@ So it could be said, that if the name of the default constraint matches this for
 
 A format (regex) check could yield false positives, such as `DF__Release456__DefaultPeopleToActive__CAB1234`. vcdb needs to be able to definitively tell whether this name was created automatically because a user hadn't provided a name, or not.
 
-So the hexadecimal suffix needs to be understood. Scouring the internet doesn't provide much detail about what it represents, or how is produced. It just so happens that _converting_ the hexadecimal value to a number yields the same value as the id of the constraint. I've been able to confirm this consistently across a number of databases. 
+So the hexadecimal suffix needs to be properly understood. Scouring the internet doesn't provide much detail about what it represents, or how is produced. It just so happens that _converting_ the hexadecimal value to a number yields the same value as the id of the constraint. I've been able to confirm this consistently across a number of databases. 
 
 Therefore the format for an unnamed default constraint is:
 
