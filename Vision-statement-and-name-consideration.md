@@ -4,7 +4,7 @@ Let's remember that whatever I do I need to ensure I built something that:
 - **easy** to read and use
 - able to **integrate well with common source control tools** (I don't want to have to implement version control too)
 - **able to be extended** to cater for other scenarios and requirements (and database implementations)
-- "*well documented**
+- **well documented**
 - requires **no additional data or products** to function
 
 I equally can't keep calling it 'the solution'; we've got to come up with a name.
