@@ -2,23 +2,27 @@ There are LOTS of aspects to cover with this project. I'll list them all here, t
 
 ### Database
 - [ ] ~~name~~
-- [ ] ~~files/partitions~~
+- [ ] ~~files/filegroups~~
+- [ ] default collation
 - [ ] triggers
 - [ ] users/logins
 - [x] schemas
 
 ### Tables
-- [x] Name
+- [x] name
 - [ ] description
 - [ ] permissions
 - [ ] columns, constraints
-- [ ] primary and foreign keys
-- [ ] ~~storage~~
+- [ ] primary & foreign keys
+- [ ] storage
 - [ ] indexes
 
 ### Programmability
 - [ ] views
   - [ ] permissions
 - [ ] functions
+  - [ ] permissions
 - [ ] triggers
+  - [ ] permissions
 - [ ] user types
+  - [ ] permissions
