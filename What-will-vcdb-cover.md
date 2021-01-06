@@ -17,7 +17,7 @@ There are LOTS of aspects to cover with this project. I'll list them all here, t
 - [ ] indexes
 
 ### Programmability
-- [ ] views & [ ] permissions
-- [ ] functions & [ ] permissions
-- [ ] triggers & [ ] permissions
-- [ ] user types & [ ] permissions
+- [ ] views & - [ ] permissions
+- [ ] functions & - [ ] permissions
+- [ ] triggers & - [ ] permissions
+- [ ] user types & - [ ] permissions
