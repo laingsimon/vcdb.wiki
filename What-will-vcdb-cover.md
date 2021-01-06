@@ -1,8 +1,9 @@
 There are LOTS of aspects to cover with this project. I'll list them all here, the list may grow over time. Additionally, as the project matures some aspects may be more complicated to produce and as such may appear in later versions.
 
 ### Database
-- [ ] ~~name~~ because this has wider implications, for example system usage, etc.
-- [ ] ~~files/filegroups~~ because these have wider implications and are less stateful (i.e. they may be different per environment, even servers/nodes within the same environment)
+- [ ] ~~name~~ because this has wider implications, for example stability with existing systems, etc.
+- [ ] ~~files~~ because these have wider implications and are less stateful (i.e. they may be different per environment, even servers/nodes within the same environment)
+- [ ] file groups
 - [ ] default collation
 - [ ] triggers
 - [ ] users/logins
