@@ -19,9 +19,9 @@ Hopefully it is clear, but just incase anyone cares, I think this best conveys t
 - **DBvcs** - an existing java project, last modified 3+ years ago
 - **DBvc** - a German coaching organisation, a bit misleading!
 - **Dvc** - Disney vacation club, erm... Not quite!
-- **DBsvc** - a Sybase utility for managing a database, close but I don't want this solution to be tagged with Sybase, no offence intended
+- **DBsvc** - a Sybase utility for managing a database, close but I don't want this solution to be tagged with Sybase, no offence intended. SVC is a common abbreviation used in a service, which this isn't
 - **Sqlvc** - hmmm, a bit Microsoft SQL server or language specific, what about oracle. The solution should work with any relational DB
-- **Sqlvcs** - same as above. But also has some references to Cisco and SVC is a common abbreviation used in a service, which this isn't
+- **Sqlvcs** - same as above. But also has some references to Cisco.
 - **Vcsql** - hmmm, still a bit mssql/SQL language affiliated, might not give the right impression, but a good contender
 - **vDB** - links to a DreamWorks product about sparse volumetric data. A bit off topic really!
 - **vcDB** - comes up in search to the Veris community database. Similar but I think sufficiently different. That said if someone is offended or has issue with me using this name, please just get in touch.
