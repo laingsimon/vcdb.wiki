@@ -1,3 +1,7 @@
+Note, this article needs updating. There is a field in [sys.check_constraints](https://docs.microsoft.com/en-us/sql/relational-databases/system-catalog-views/sys-check-constraints-transact-sql?view=sql-server-ver15) and [sys.default_constraints](https://docs.microsoft.com/en-us/sql/relational-databases/system-catalog-views/sys-default-constraints-transact-sql?view=sql-server-ver15) that indicates whether a constraint was named by the user or the system.
+
+---
+
 Column default constraints are a database entity that vcdb needs to maintain. The constraints can have names. vcdb should maintain the object and its name alike. Whilst the name of a default constraint doesn't directly impact the schema or operation of a database they do form part of the make up of a database. Their name may appear in error messages if nothing else.
 
 To complicate the matter further, these constraints can be given a name by the user in the script, but it's not mandatory. But what happens when a constraint is created without a user provided name?
