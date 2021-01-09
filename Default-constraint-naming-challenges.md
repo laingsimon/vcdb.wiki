@@ -1,4 +1,6 @@
+<div style="color: red; background-color: #ff8888">
 Note, this article needs updating. There is a field in [sys.check_constraints](https://docs.microsoft.com/en-us/sql/relational-databases/system-catalog-views/sys-check-constraints-transact-sql?view=sql-server-ver15) and [sys.default_constraints](https://docs.microsoft.com/en-us/sql/relational-databases/system-catalog-views/sys-default-constraints-transact-sql?view=sql-server-ver15) that indicates whether a constraint was named by the user or the system.
+</div>
 
 ---
 
