@@ -20,6 +20,7 @@ There are LOTS of aspects to cover with this project. I'll list them all here, t
 - [x] indexes & description
   - storage (file group, etc)
 - [ ] computed columns
+- [ ] column collation
 
 ### Programmability
 - [ ] views
