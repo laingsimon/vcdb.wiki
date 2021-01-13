@@ -4,7 +4,7 @@ There are LOTS of aspects to cover with this project. I'll list them all here, t
 - [ ] ~~name~~ because this has wider implications, for example stability with existing systems, etc.
 - [ ] ~~files~~ because these have wider implications and are less stateful (i.e. they may be different per environment, even servers/nodes within the same environment)
 - [ ] file groups
-- [ ] default collation
+- [x] default collation
 - [ ] triggers
 - [ ] users/logins
 - [x] schemas & description
@@ -20,7 +20,7 @@ There are LOTS of aspects to cover with this project. I'll list them all here, t
 - [x] indexes & description
   - storage (file group, etc)
 - [ ] computed columns
-- [ ] column collation
+- [x] column collation
 
 ### Programmability
 - [ ] views
