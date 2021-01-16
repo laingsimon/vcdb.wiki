@@ -47,7 +47,7 @@ A SQL script that creates a database to a known state. The script should drop th
 ### ExpectedOutput.json / ExpectedOutput.sql
 The expected output from the execution of vcdb. A comparison of the actual output will be run against this file.
 
-Whether whitespace, casing and so on is important needs to be considered.
+Generally speaking whitespace is unimportant. It won't affect how a JSON file is processed nor what the SQL script will achieve. The case of the content is, however, important. JSON properties can refer to different things depending on their case. Equally SQL server can use case sensitive collation meaning that table names are case sensitive. 
 
 ### README.md
 Hopefully this file is obvious, an optional file that describes the scenario. Hopefully the name of the folder will be clear enough. However there may be scenarios that require further explanation. This file can be used to describe the scenario and any specific supporting information.
