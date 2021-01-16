@@ -49,6 +49,22 @@ The expected output from the execution of vcdb. A comparison of the actual outpu
 
 Generally speaking whitespace is unimportant. It won't affect how a JSON file is processed nor what the SQL script will achieve. The case of the content is, however, important. JSON properties can refer to different things depending on their case. Equally SQL server can use case sensitive collation meaning that table names are case sensitive. 
 
+The expected output should be compared like-for-like. Any differences are considered to be failures. This makes things super simple, however it is quite inflexible. There may be occasions where some of the content is unknown - such as part of a system-named object name.
+
+So there needs to be the option to relax the comparison. This should be an opt-in feature to make sure that the default comparison behaviour remains, well the default. So what will this more flexible comparison approach look like. Simply put, the most flexible will be to support regex within the expected content.
+
+The regex needs to be included in the expected output, but in a way that defines it as regex rather than regular content. So a marker can be included to identify part of the content as representing a regular expression. A delimiter between regular content and a regular expression. This delimiter needs to be something that isn't normally present in a SQL script. It should also be something that is easy to notice but also straightforward to use. 
+
+Using a forward slash (/) should fit the bill. It is infrequently used in a SQL statement. It is also commonly used with regular expressions. It seems to be the right choice for the delimiter.
+
+So the content of ExpectedOutput.sql could look like this
+
+```
+ALTER TABLE [/[a-zA-Z]+/]
+```
+
+The regular expression statement is `[a-zA-Z]+`.
+
 ### README.md
 Hopefully this file is obvious, an optional file that describes the scenario. Hopefully the name of the folder will be clear enough. However there may be scenarios that require further explanation. This file can be used to describe the scenario and any specific supporting information.
 
