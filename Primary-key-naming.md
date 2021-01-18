@@ -16,9 +16,9 @@ The suffix always starts with `3214EC07` but the final 8 bytes of hexadecimal da
 
 It is also worth noting that these system generated names only apply to primary keys with one column. To specify more than one column the `ADD CONSTRAINT` script requires a user provided name.
 
-So the name cannot be totally predicted or verified as a user or system provided name, from the name alone. There could be scenarios where a user provided name looks like a system generated name. What would vcdb need to do in this case? I want to make sure all these eventualities are all identified and explicitly handled, no loose ends or unknown behaviour - vcdb needs to be rock solid.
+So the name cannot be totally predicted or verified as a user or system provided name, from the name alone. There could be scenarios where a user provided name looks like a system generated name. What would vcdb need to do in this case? I want to make sure all these eventualities are all identified and explicitly handled, no loose ends or unknown behaviour - **vcdb needs to be rock solid**.
 
- Luckily for vcdb, SQL server also provides meta data about constraints of which one data point is called `is_system_named` this allows for an unambiguous understanding of whether the constraint was named by SQL server (the system) or the user.
+Luckily for vcdb, SQL server also provides meta data about constraints. One data point is called `is_system_named`, this allows for an unambiguous understanding of whether the constraint was named by SQL server (the system) or the user.
 
 Because this is non-deterministic, I've had to make the test framework more flexible and support regex comparisons rather than the simple fixed strings that can be used with default and check constraints what have system-generated names.
  
