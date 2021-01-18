@@ -15,7 +15,8 @@ There are LOTS of aspects to cover with this project. I'll list them all here, t
 - [x] columns
 - [x] default constraints
 - [x] check constraints
-- [ ] primary & foreign keys
+- [x] primary keys
+- [ ] foreign keys
 - [ ] storage (file group, etc)
 - [x] indexes & description
   - storage (file group, etc)
