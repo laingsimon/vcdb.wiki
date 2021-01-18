@@ -6,7 +6,8 @@ There are LOTS of aspects to cover with this project. I'll list them all here, t
 - [ ] file groups
 - [x] default collation
 - [ ] triggers
-- [ ] users/logins
+- [x] users but not logins, these will be left to users to administer independently
+  - [x] the enabled state of a login
 - [x] schemas & description
 
 ### Tables
