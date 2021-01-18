@@ -21,6 +21,16 @@ So the name cannot be totally predicted or verified as a user or system provided
 Luckily for vcdb, SQL server also provides meta data about constraints. One data point is called `is_system_named`, this allows for an unambiguous understanding of whether the constraint was named by SQL server (the system) or the user.
 
 Because the name is non-deterministic, I've had to make the test framework more flexible. It now supports regex comparisons rather than the simple fixed strings. This change means that the test scenarios can include a `[A-F0-9]{8}` regex match to allow for a slightly more flexible test.
+
+For example:
+
+```
+ALTER TABLE [Person]
+ADD CONSTRAINT PK__Person__Id__3214EC07/[A-F0-9]{8}/
+PRIMARY KEY ([Id])
+```
+
+The regex is encapsulated in `/` delimiters to clearly define it as a regex block. I've used a forward slash as it is rarely used in SQL scripts. I'll make this configurable, just in case. To start off with, however, it will be fixed this way.
  
 Ok so now vcdb can understand without any doubt whether a primary key was named by the user or the system. Great. However there are a few issues that can come about, because of the way vcdb wants to maintain a consistent and stateful manner.
 
