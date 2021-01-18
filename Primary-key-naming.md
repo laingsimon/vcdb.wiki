@@ -36,4 +36,4 @@ It makes sense to use the same format, as SQL server would, then any users would
 
 A good means to generate a primary key name is to use the contents of the key (the columns) and form a deterministic result from them which can then produce these final 8 bytes of data. A MD5 or SHA256 representation of the column names would provide this consistency. The name can be generated again later and then compared against the SQL server name; if they match then it was vcdb generated rather than user named.
 
-So in short the final 8 bytes would be the first 8 bytes of the hash that is produced from the column names. It could also be a hash of the table name, as there can only be one primary key per table.
+So in short the final 8 bytes would be the first 8 bytes of the hash that is produced from the column names.
