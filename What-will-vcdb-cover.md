@@ -6,7 +6,10 @@ There are LOTS of aspects to cover with this project. I'll list them all here, t
 - [ ] triggers
 - [x] users
   - [x] the enabled state of a login
-- [x] schemas & description
+
+### Schemas
+- [x] name & description
+  - [ ] permissions
 
 ### Tables
 - [x] name & description
