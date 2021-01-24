@@ -75,7 +75,7 @@ END
 
 Here the file says the stored procedure is called `SomeOtherStoredProcedureName` however the JSON says it should be called `MyStoredProcedure`.
 
-Ah, now there IS a problem, there can't be this inconsistency, it means that someone could - by accident or design - create or alter a different stored procedure. Moreover an incorrect stored procedure could be dropped if this element is later excluded from the JSON.
+Ah, now there *IS* a problem, there can't be this inconsistency, it means that someone could - by accident or design - create or alter a different stored procedure. Moreover an incorrect stored procedure could be dropped if this element is later excluded from the JSON.
 
 I think it still makes sense to use the normal SQL syntax to describe the entity. This means the content can make the most of the database language and capabilities. But it does mean vcdb needs to ensure that the name matches the expected name, amongst others...
 
