@@ -88,7 +88,7 @@ Let's think about the way that makes the most sense for the files to be formatte
 
 So a stored procedure file would look like:
 ```sql
-CREATE PROCEDURE [dbo].[MyProcedure]
+CREATE OR ALTER PROCEDURE [dbo].[MyProcedure]
 @id int
 AS
 BEGIN
@@ -110,7 +110,7 @@ So how can this be achieved, to help, let's remind ourselves of what I want to b
 ...
   "InlineStoredProcedure": {
      "Permissions": {},
-     "Content": "CREATE PROCEDURE ...."
+     "Content": "CREATE OR ALTER PROCEDURE ...."
   },
   "ReferencedStoredProcedure": {
      "Permissions": {},
@@ -127,7 +127,7 @@ The c# can be setup to use the sub-json process but fold the data into one c# pr
 ...
   "InlineStoredProcedure": {
        "Permissions": {},
-       "Content": "CREATE PROCEDURE ...."
+       "Content": "CREATE OR ALTER PROCEDURE ...."
      },
      "ReferencedStoredProcedure": {
        "Permissions": {},
@@ -158,6 +158,8 @@ BEGIN
  -- content
 END
 ```
+
+Here the file says the stored procedure is called `SomeOtherStoredProcedureName` however the JSON says it should be called `MyStoredProcedure`.
 
 Ah, now there IS a problem, there can't be this inconsistency, it means that someone could - by accident or design - create or alter a different stored procedure. Moreover an incorrect stored procedure could be dropped if this element is later excluded from the JSON.
 
