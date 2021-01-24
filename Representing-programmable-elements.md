@@ -23,7 +23,7 @@ END
 There needs be some way, then of referencing the file from the JSON file. So how can this be achieved, to help, this is what I'd like to be able to express...
 
 ```javascript
-...
+{
   "InlineStoredProcedure": {
        "Permissions": {},
        "Content": "CREATE OR ALTER PROCEDURE ...."
@@ -32,7 +32,7 @@ There needs be some way, then of referencing the file from the JSON file. So how
         "Permissions": {},
         "Content": "Filename.sql"
      }
-...
+}
 ```
 
 Simply put, string matching is the only option with the above, however if there is a property for the string content and a separate property for a file that contains the content then this would solve the challenge in an unambiguous manner.
@@ -40,7 +40,7 @@ Simply put, string matching is the only option with the above, however if there 
 The c# can be setup to use the sub-json process but fold the data into one c# property. So the JSON file could look like this:
 
 ```javascript
-...
+{
   "InlineStoredProcedure": {
        "Permissions": {},
          "Content": "CREATE OR ALTER PROCEDURE ...."
@@ -49,21 +49,19 @@ The c# can be setup to use the sub-json process but fold the data into one c# pr
             "Permissions": {},
             "FileContent": "Filename.sql"
           }
-...
-
+}
 ```
 But wait a moment. The JSON file and SQL file can describe different names for the same programmable element, for example...
 
 **Database.json**
 ```javascript
 {
-  "StoredProcedures": {
-      "MyStoredProcedure": { 
-             "FileContent": "MyStoredProcedure.sql"
-                 }
-                   }
-                   }
-                   ```
+ "MyStoredProcedure": { 
+   "FileContent": "MyStoredProcedure.sql"
+ }
+}
+```
+
 **MyStoredProcedure.sql**
 ```sql
 CREATE OR ALTER PROCEDURE [SomeOtherStoredProcedureName]
