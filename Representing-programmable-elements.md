@@ -81,5 +81,5 @@ I think it still makes sense to use the normal SQL syntax to describe the entity
 
 For inline or file content the following need to been verified
 - the file must start with `CREATE OR ALTER [XXX]`
-- - there must be only one entity, i.e. only one `CREATE OR ALTER` statement
+- there must be only one entity, i.e. only one `CREATE OR ALTER` statement
 - the name of entity (_XXX_ above) must match the name in the JSON
