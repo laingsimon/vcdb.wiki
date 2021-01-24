@@ -24,14 +24,14 @@ There needs be some way, then of referencing the file from the JSON file. So how
 
 ```javascript
 {
-  "InlineStoredProcedure": {
-       "Permissions": {},
-       "Content": "CREATE OR ALTER PROCEDURE ...."
-     },
-     "ReferencedStoredProcedure": {
-        "Permissions": {},
-        "Content": "Filename.sql"
-     }
+ "InlineStoredProcedure": {
+   "Permissions": {},
+   "Content": "CREATE OR ALTER PROCEDURE ...."
+ },
+ "ReferencedStoredProcedure": {
+   "Permissions": {},
+   "Content": "Filename.sql"
+ }
 }
 ```
 
@@ -42,15 +42,16 @@ The c# can be setup to use the sub-json process but fold the data into one c# pr
 ```javascript
 {
   "InlineStoredProcedure": {
-       "Permissions": {},
-         "Content": "CREATE OR ALTER PROCEDURE ...."
-        },
-        "ReferencedStoredProcedure": {
-            "Permissions": {},
-            "FileContent": "Filename.sql"
-          }
+    "Permissions": {},
+    "Content": "CREATE OR ALTER PROCEDURE ...."
+  },
+  "ReferencedStoredProcedure": {
+    "Permissions": {},
+    "FileContent": "Filename.sql"
+  }
 }
 ```
+
 But wait a moment. The JSON file and SQL file can describe different names for the same programmable element, for example...
 
 **Database.json**
