@@ -84,7 +84,7 @@ This does present one of two challenges, not huge ones but they do need to be ta
 
 So this model seems to provide a means to restructure the JSON file into a more modular form. Great, but let's revisit how the content of how programmable components going to be supported.
 
-Let's think about the way that makes the most sense for the files to be formatted. Remember, they need to be usable by DBAs and the tools of their choice. It makes sense then, that programmable components are stored with their regular `CREATE XXX` format. This could exist in a file with any name, and would be referenced from the JSON.
+Let's think about the way that makes the most sense for the files to be formatted. Remember, they need to be usable by DBAs and the tools of their choice. It makes sense then, that programmable components are stored with their regular `CREATE OR ALTER [XXX]` format. This could exist in a file with any name, and would be referenced from the JSON.
 
 So a stored procedure file would look like:
 ```sql
