@@ -51,7 +51,7 @@ What could be achieved is something like this:
 
 Here, "dbo.Person.json" is the name of a file, it could be any name, but would be expected to contain a relevant sub-section of JSON, such as:
 ```javascript
- {
+{
    "Columns": { ... },
    "Permissions": { ... }
 }
@@ -63,15 +63,14 @@ This could be incredibly powerful, as it would allow the user to compose their d
 {
   "Tables: {
       "dbo.Person": {
-           "Columns": { ... },
-           "Permissions": "standardPermissions.json"
-          }
+        "Columns": { ... },
+        "Permissions": "standardPermissions.json"
       },
       "dbo.Car": {
         "Columns": { ... },
         "Permissions": "standardPermissions.json"
       }
-    }
+   }
 }
 ```
 
@@ -128,11 +127,11 @@ The c# can be setup to use the sub-json process but fold the data into one c# pr
 ...
   "InlineStoredProcedure": {
        "Permissions": {},
-        "Content": "CREATE PROCEDURE ...."
+       "Content": "CREATE PROCEDURE ...."
      },
      "ReferencedStoredProcedure": {
-          "Permissions": {},
-          "FileContent": "Filename.sql"
+       "Permissions": {},
+       "FileContent": "Filename.sql"
      }
 ...
 ```
@@ -145,7 +144,7 @@ But wait a moment. The JSON file and SQL file can describe different names for t
   "StoredProcedures": {
     "MyStoredProcedure": { 
        "FileContent": "MyStoredProcedure.sql"
-      }
+    }
   }
 }
 ```
