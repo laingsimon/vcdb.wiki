@@ -57,9 +57,9 @@ But wait a moment. The JSON file and SQL file can describe different names for t
 **Database.json**
 ```javascript
 {
- "MyStoredProcedure": { 
-   "FileContent": "MyStoredProcedure.sql"
- }
+  "MyStoredProcedure": { 
+    "FileContent": "MyStoredProcedure.sql"
+  }
 }
 ```
 
