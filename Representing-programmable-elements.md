@@ -12,7 +12,7 @@ It makes sense then, that programmable components are stored with their regular 
 
 So a stored procedure file would look like:
 ```sql
-CREATE OR ALTER PROCEDURE [dbo].[MyProcedure]
+CREATE OR ALTER PROCEDURE [MyProcedure]
 @id int
 AS
 BEGIN
