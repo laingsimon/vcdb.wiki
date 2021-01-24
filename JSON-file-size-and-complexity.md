@@ -15,7 +15,7 @@ Let's try and draw out what this could look like:
 To compare and contrast, here is a brief copy of the current format:
 ```javascript
 {
-  "Tables: {
+  "Tables": {
     "dbo.Person": {
        "Columns": { ... },
        "Permissions": { ... }
@@ -27,7 +27,7 @@ To compare and contrast, here is a brief copy of the current format:
 What could be achieved is something like this:
 ```javascript
 {
-  "Tables: {
+  "Tables": {
     "dbo.Person": "dbo.Person.json"
   }
 }
@@ -45,7 +45,7 @@ Simply put, wherever an object, or array is expected and a string is found, read
 This could be incredibly powerful, as it would allow the user to compose their database structure out of repeated sections at the same time. Imagine the permissions for a set of tables are all the same. These permissions could be written to a JSON file and referenced in each of the tables in the JSON, saving for the repetition, like this...
 ```javascript
 {
-  "Tables: {
+  "Tables": {
       "dbo.Person": {
         "Columns": { ... },
         "Permissions": "standardPermissions.json"
