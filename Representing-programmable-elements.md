@@ -13,7 +13,7 @@ It makes sense then, that programmable components are stored with their regular 
 So a stored procedure file would look like:
 ```sql
 CREATE OR ALTER PROCEDURE [MyProcedure]
-@id int
+  @id int
 AS
 BEGIN
 --content
@@ -67,9 +67,9 @@ But wait a moment. The JSON file and SQL file can describe different names for t
 ```sql
 CREATE OR ALTER PROCEDURE [SomeOtherStoredProcedureName]
   @id int
-  AS
-  BEGIN
-   -- content
+AS
+BEGIN
+-- content
 END
 ```
 
