@@ -2,7 +2,7 @@ As I've been developing vcdb and introducing new features, one thing has become 
 
 I definitely do want users to be able to express their whole database in one JSON file. However I also want to ensure that it doesn't become a burden. Having a large database in a file with many hundreds of lines maybe what some people want, but that's not going to be universally accepted.
 
-Thinking back to the vision for vcdb and the premise of the input format being easy for source control tools to work with, a single file becomes a greater challenge. It also works against easy and effective code reviews and merges.
+Thinking back to [the vision for vcdb](https://github.com/laingsimon/vcdb/wiki/Vision-statement-and-name-consideration) and the premise of the input format being easy for source control tools to work with, a single file becomes a greater challenge. It also makes effective code reviews and merges harder, sometimes.
 
 So what can be done?
 
