@@ -2,7 +2,7 @@ At the point of me writing this page, vcdb doesn't currently support stored proc
 
 So what can be done?
 
-vcdb is all about working with a database. Database administrators (DBAs) are a group of people who are considered as a key audience. It makes sense to devise a solution that is comfortable for this group and others. This means any solution should work with the tools they may use on a day to day basis, be that SQL server management studio, Toad, AQT or simply Notepad!
+vcdb is all about working with a database. Database administrators (DBAs) are a group of people who are considered as a key audience. It makes sense to devise a solution that is comfortable for this group and others. This means any solution should work with the tools they may use on a day to day basis, be that [SQL server management studio](https://docs.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver15), [Toad](https://www.quest.com/toad/), [AQT](https://querytool.com/) or simply Notepad!
 
 So what I think I'm describing here is the ability to store some elements of the database in non JSON format. Probably in a separate file. These separate files can be loaded, editred and so on in the user's tool of choice. 
 
