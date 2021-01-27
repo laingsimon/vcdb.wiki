@@ -9,11 +9,11 @@ There are LOTS of aspects to cover with this project. I'll list them all here, t
 
 ### Schemas
 - [x] name & description
-  - [ ] permissions
+  - [x] permissions
 
 ### Tables
 - [x] name & description
-  - [ ] permissions
+  - [x] permissions
 - [x] columns
 - [x] default constraints
 - [x] check constraints
