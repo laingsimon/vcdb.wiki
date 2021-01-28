@@ -1,0 +1,49 @@
+One of my goals with vcdb is to make it as compatible as possible, to support any form of database and where possible any version.
+
+That said I have to start somewhere, but be reassured that the structure of the code should hold true to the above statement.
+
+I'm more familiar with SQL server than I am with any other database technology, simply because I've used it for longer. This is where I started. It means that some of the terminology may be skewed towards this framework. If or when I find that things are known by other terms elsewhere, I'll do my best to generalise them to remove any impression of a preference. I don't want vcdb to be a tool for SQL server alone.
+
+Nevertheless there will be features of SQL server, my SQL, oracle or any other database that are available in some versions but not others. How this is going to be handled is an interesting point.
+
+Take SQL server, the CREATE OR ALTER syntax is available from SQL server 2014. Before that you had to use CREATE and ALTER statements for the appropriate condition.
+
+vcdb should use the syntax which is appropriate for the server version. Anything other than that would cause terse and inefficient SQL scripts. But both syntaxes are appropriate for SQL server.
+
+A bit of an aside for now, but vcdb was built using SQL server 2017 as the base version. It should be compatible with 2014 or later. But at some point I want to ensure that it is updated to support SQL server versions before 2014. So how should this be managed.
+
+There are two options, so far as I can think of:
+
+1. vcdb can interrogate the server for its version and construct SQL that is compliant with that version _OR_
+2. vcdb can treat SQL server 2017 as a different database type to SQL server 2008 (for example)
+
+I don't like the former option, and I'll explain why in a moment. That said the latter worries me as it means for code (and potentially bug) duplication and maintenance overhead.
+
+To me option 1 above is a form of magic, it's less predictable. Run vcdb in two different places or deployment environments and you could get different SQL scripts. This could mean it works in some cases but not others.
+
+Imagine you have a different, possibly only to a patch level between your development and production environments. It's not unheard of. Vcdb could create a script that works on the development environment, but isn't compatible with the production environment. This is something I want to steer well clear of.
+
+So let's say for now, version and or feature sniffing is off the table. Now if someone wants to produce a version sniffer and use that to drive vcdb then that is their choice, but I'm going to keep it out of the vcdb scope for now. Time will tell if I need to change tack.
+
+So what can be done now that version sniffing is off the table?
+
+Simply, the user needs to supply the version that the created script should be compatible with.
+
+But how can this be done without creating copies/forks/variants of the same script builders?
+
+SQL server is the variant, it seems to make sense that the script builders can be given a hint as to which version the script should be compatible with. How the script builder achieves it is up to the script builder. But how would this look?
+
+Right now vcdb accepts a database server type in the command line, it is required as is the connection string.
+
+So a call to execute vcdb to build scripts would current look like this:
+
+```
+vcdb --connectionString "xxx" --server SqlServer --input database.json 
+```
+
+So can something familiar to users be used here to specify the minimum compatible version for the built scripts? There are two clear options from my point of view:
+
+- The nuget format - sqlserver-2014.0.0
+- The npm format - sqlserver^2014.0.0
+
+
