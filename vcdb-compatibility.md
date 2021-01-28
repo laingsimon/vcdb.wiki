@@ -43,7 +43,29 @@ vcdb --connectionString "xxx" --server SqlServer --input database.json
 
 So can something familiar to users be used here to specify the minimum compatible version for the built scripts? There are two clear options from my point of view:
 
-- The nuget format - sqlserver-2014.0.0
-- The npm format - sqlserver^2014.0.0
+- The nuget format - `sqlserver.2014`, however doesn't really fit with the normal semver 3 version format.
+- The npm format - `sqlserver^2014`, SQL server compatible with version 2014
 
+I don't want people to have to remember the exact version of the database version they want compatibility with. The fact that SQL server 2014.x.y is when CREATE OR ALTER is supported is overly verbose. I want to to be simple and easy for people to specify 2014, or 2014.1 if appropriate.
 
+What I'm talking about here is a product version, this is a different concept to package versions. They are released less frequently and normally favour readability over consistent versioning.
+
+As such using the above formats as a basis makes some sense but it is going to need to be a starting point rather than something that can be used as-is.
+
+I like the npm format which explicitly states that the `^` indicator means the product (package actually) is **compatible with** with this version.
+
+So I'm proposing the following format:
+
+```
+vcdb --connectionString "xxx" --server SqlServer^2014 --input database.json
+```
+Vcdb will parse the string and use it to instruct the script building process. The `SqlServer` part will indicate which assembly should be used, an assembly with the name `vcdb.SqlServer.dll` will be loaded.
+
+In this assembly the dependencies need to be registered with vcdb. The `IServiceInstaller` interface can be implemented to do so. This interface will be given the version number, in the above example it would be provided the string "2014". I want this to be a string so that the user can specify the version in whichever format the product may use. For all we know there could be a database product that gives each version a name of a different popular sweet!
+
+The assembly then can use the given version number to:
+- select the appropriate dependencies to register
+- compare or check compatibility with the provided version
+- anything else relevant to the version input
+
+To make things simpler, vcdb will also register a type that can be used as a dependency to get the requested version number. This type, called `DatabaseServerVersion`, can be a constructor argument to allow any class to know the requested server compatibility level.
