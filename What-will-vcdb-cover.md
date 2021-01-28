@@ -40,4 +40,4 @@ There are LOTS of aspects to cover with this project. I'll list them all here, t
 # Out of scope
 - **database name** because this has wider implications, for example stability with existing systems, etc.
 - **database files** because these have wider implications and are less stateful (i.e. they may be different per environment, even servers/nodes within the same environment)
-- **server logins**, these will be left to users/DBAs to administer independently
+- **server logins**, these will be left to users/DBAs to administer independently. I don't want to be responsible for securing passwords in the JSON file. Not to mention the trouble that could occur should a crucial (admin) login be dropped.
