@@ -46,7 +46,7 @@ So can something familiar to users be used here to specify the minimum compatibl
 - The nuget format - `sqlserver.2014`, however doesn't really fit with the normal semver 3 version format.
 - The npm format - `sqlserver^2014`, SQL server compatible with version 2014
 
-I don't want people to have to remember the exact version of the database version they want compatibility with. The fact that SQL server 2014.x.y is when CREATE OR ALTER is supported is overly verbose. I want to to be simple and easy for people to specify 2014, or 2014.1 if appropriate.
+I don't want people to have to remember the exact version of the database version they want compatibility with. The fact that SQL server 2014.x.y is when `CREATE OR ALTER` is supported is overly verbose. I want to to be simple and easy for people to specify 2014, or 2008R2 if appropriate.
 
 What I'm talking about here is a product version, this is a different concept to package versions. They are released less frequently and normally favour readability over consistent versioning.
 
