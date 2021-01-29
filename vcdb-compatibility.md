@@ -61,7 +61,7 @@ vcdb --connectionString "xxx" --server SqlServer^2014 --input database.json
 ```
 Vcdb will parse the string and use it to instruct the script building process. The `SqlServer` part will indicate which assembly should be used, an assembly with the name `vcdb.SqlServer.dll` will be loaded.
 
-In this assembly the dependencies need to be registered with vcdb. The `IServiceInstaller` interface can be implemented to do so. This interface will be given the version number, in the above example it would be provided the string "2014". I want this to be a string so that the user can specify the version in whichever format the product may use. For all we know there could be a database product that gives each version a name of a different popular sweet!
+In this assembly the dependencies need to be registered with vcdb. The `IServiceInstaller` interface can be implemented to do so. This interface will be given the version number, in the above example it would be provided the string "2014". I want this to be a string so that the user can specify the version in whichever format the product may use. For all we know there could be a database product that gives each version a name of [a different popular sweet](https://www.google.com/amp/s/en.droidwiki.org/wiki/List_of_Android_version_names%3faction=amp)!
 
 The assembly then can use the given version number to:
 - select the appropriate dependencies to register
