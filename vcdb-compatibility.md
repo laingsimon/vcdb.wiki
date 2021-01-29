@@ -68,4 +68,4 @@ The assembly then can use the given version number to:
 - compare or check compatibility with the provided version
 - anything else relevant to the version input
 
-To make things simpler, vcdb will also register a type that can be used as a dependency to get the requested version number. This type, called `DatabaseServerVersion`, can be a constructor argument to allow any class to know the requested server compatibility level.
+To make things simpler, vcdb will also register a type that can be used as a dependency to get the requested version number. This type, called `DatabaseVersion`, can be a constructor argument to allow any class to know the requested server compatibility level.
