@@ -36,6 +36,8 @@ There are LOTS of aspects to cover with this project. I'll list them all here, t
   - [ ] permissions
 - [ ] user types
   - [ ] permissions
+- [x] procedures
+  - [x] permissions
 
 # Out of scope
 - **database name** because this has wider implications, for example stability with existing systems, etc.
