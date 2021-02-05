@@ -34,7 +34,15 @@ There are LOTS of aspects to cover with this project. I'll list them all here, t
 - [x] procedures
   - [x] permissions
 
-### Storage (second phase of development)
+### Database engines
+- [ ] SQL server 2014+
+- [ ] My SQL
+- [ ] Oracle, possibly deferred to second phase
+
+## Second phase of development
+Basically, once the above is complete then vcdb should be at version 1. Other features including those below can then follow.
+
+### Storage
 These features will be developed after the first version of the product, at least that is my current plan.
 
 - [ ] file groups
@@ -45,7 +53,7 @@ These features will be developed after the first version of the product, at leas
 ### Other database server features
 - [ ] SingleStore (MemSql) [pipelines](https://docs.singlestore.com/v7.3/key-concepts-and-features/pipelines/pipelines-overview/)
 
-# Out of scope
+# Out of scope, for now at least
 - **database name** because this has wider implications, for example stability with existing systems, etc.
 - **database files** because these have wider implications and are less stateful (i.e. they may be different per environment, even servers/nodes within the same environment)
 - **server logins**, these will be left to users/DBAs to administer independently. I don't want to be responsible for securing passwords in the JSON file. Not to mention the trouble that could occur should a crucial (admin) login be dropped.
