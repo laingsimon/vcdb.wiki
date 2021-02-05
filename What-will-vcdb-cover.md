@@ -43,7 +43,7 @@ These features will be developed after the first version of the product, at leas
 - [ ] synonyms
 
 ### Other database server features
-- [ ] SingleStore (MemSql) pipelines
+- [ ] SingleStore (MemSql) [pipelines](https://docs.singlestore.com/v7.3/key-concepts-and-features/pipelines/pipelines-overview/)
 
 # Out of scope
 - **database name** because this has wider implications, for example stability with existing systems, etc.
