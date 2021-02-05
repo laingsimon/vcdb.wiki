@@ -35,7 +35,7 @@ There are LOTS of aspects to cover with this project. I'll list them all here, t
   - [x] permissions
 
 ### Database engines
-- [ ] SQL server 2014+
+- [x] SQL server 2014+
 - [ ] My SQL
 - [ ] Oracle, possibly deferred to second phase
 
