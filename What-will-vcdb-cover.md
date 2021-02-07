@@ -19,7 +19,7 @@ There are LOTS of aspects to cover with this project. I'll list them all here, t
 - [x] primary keys
 - [ ] foreign keys
 - [x] indexes & description
-- [ ] computed columns
+- [x] computed columns
 - [x] column collation
 
 ### Programmability
