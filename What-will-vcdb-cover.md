@@ -17,7 +17,7 @@ There are LOTS of aspects to cover with this project. I'll list them all here, t
 - [x] default constraints
 - [x] check constraints
 - [x] primary keys
-- [ ] foreign keys
+- [x] foreign keys
 - [x] indexes & description
 - [x] computed columns
 - [x] column collation
