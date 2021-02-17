@@ -2,11 +2,6 @@ Vcdb does not use environments variables itself, all settings are managed via th
 
 However, to provide greatest flexibility and control, the integration testing framework uses environment variables to manage the testing cycle. The variables are defined below, all are optional.
 
-#### `Vcdb_ReformatJsonOnRead`: bool, default = true
-Whenever a JSON file is read should it be reformatted and re-saved? This ensures consistent formatting of all JSON files.
-
-E.g. `Vcdb_ReformatJsonOnRead=false`
-
 #### `Vcdb_<product>_ConnectionString`: string, default = null
 A connection string for the given database product. If not provided the `FallbackConnectionString` on the relevant `IDatabaseProduct` will be used. This typically will be a connection string to a docker instance of the database server.
 
