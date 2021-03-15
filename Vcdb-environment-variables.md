@@ -14,7 +14,7 @@ This requires that `Vcdb_<product>_ConnectionString` is also set, or a local dat
 
 E.g. `Vcdb_SqlServer_UseLocalDatabase=true`
 
-### `Vcdb_Blacklisted_DatabaseVersions`
+#### `Vcdb_Blacklisted_DatabaseVersions`
 
 A comma delimited list of database names or database versions that should be excluded from integration tests.
 
