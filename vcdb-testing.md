@@ -86,3 +86,18 @@ The convention will be a database with the same name as the folder in which the 
 E.g.
 TestScenarios\Scenario1\Database.sql (etc)
 Will cause the framework to create a database called Scenario1 before running the script and executing the scenario.
+
+### Product and Version targeting
+Each of the above files (except Scenario.json) can include the name of the database product. In addition it can include the minimum version number. This allows for the file/s to be used specifically for the given product when executing it. This allows for a variation of SQL and/or JSON based on the database product.
+
+Such as:
+- `Database.SqlServer.sql`
+- `Input.MySql^8.json`
+
+The framework will use the files in the following preference order, first one wins:
+
+1. `XXX.Product^MinVersion`, e.g. `Input.MySql^8.json`
+2. `XXX.Product`, e.g. `Database.SqlServer.sql`
+3. `XXX`, e.g. `Input.json`
+
+All of the above a further constrained based on the name of the product for the current test execution and where permitted by the [EnvironmentVariable](Vcdb-environment-variables).
